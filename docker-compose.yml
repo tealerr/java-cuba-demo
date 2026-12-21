@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - cuba-data:/usr/local/tomcat/data
+    restart: unless-stopped
+
+volumes:
+  cuba-data:

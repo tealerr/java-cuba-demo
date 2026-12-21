@@ -1,0 +1,9 @@
+.git
+.gradle
+.vscode
+build
+deploy
+**/build
+*.iml
+*.ipr
+*.iws
