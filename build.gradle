@@ -39,12 +39,20 @@ cuba {
     }
 }
 
+// Copies the tracked Datadog Tomcat startup configuration into the local Tomcat.
+// Run this after the CUBA Gradle plugin has created deploy/tomcat.
+task configureDatadogTomcat(type: Copy) {
+    from file('scripts/datadog-setenv.bat')
+    into "$cuba.tomcat.dir/bin"
+    rename { 'setenv.bat' }
+}
+
 dependencies {
     appComponent("com.haulmont.cuba:cuba-global:$cubaVersion")
 
 }
 
-def mssql = 'com.microsoft.sqlserver:mssql-jdbc:6.4.0.jre8'
+def hsqldb = 'org.hsqldb:hsqldb:2.4.1'
 
 configure([globalModule, coreModule, webModule]) {
     apply(plugin: 'java')
@@ -93,8 +101,8 @@ configure(coreModule) {
     dependencies {
         compile(globalModule)
         compileOnly(servletApi)
-        jdbc(mssql) { exclude(group: 'com.microsoft.azure', module: 'azure-keyvault') }
-        testRuntime(mssql) { exclude(group: 'com.microsoft.azure', module: 'azure-keyvault') }
+        jdbc(hsqldb)
+        testRuntime(hsqldb)
 
     }
 
@@ -115,19 +123,19 @@ configure(coreModule) {
     }
 
     task createDb(dependsOn: assembleDbScripts, description: 'Creates local database', type: CubaDbCreation) {
-        dbms = 'mssql'
+        dbms = 'hsql'
         host = 'localhost'
         dbName = 'javacubademo'
-        dbUser = 'sa'
-        dbPassword = 'saPass1'
+        dbUser = 'SA'
+        dbPassword = ''
     }
 
     task updateDb(dependsOn: assembleDbScripts, description: 'Updates local database', type: CubaDbUpdate) {
-        dbms = 'mssql'
+        dbms = 'hsql'
         host = 'localhost'
         dbName = 'javacubademo'
-        dbUser = 'sa'
-        dbPassword = 'saPass1'
+        dbUser = 'SA'
+        dbPassword = ''
     }
 }
 

@@ -7,10 +7,10 @@
       maxTotal="20"
       maxIdle="2"
       maxWaitMillis="5000"
-      driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
-      url="jdbc:sqlserver://localhost;databaseName=javacubademo"
-      username="sa"
-      password="saPass1"/>
+      driverClassName="org.hsqldb.jdbc.JDBCDriver"
+      url="jdbc:hsqldb:file:${catalina.base}/data/javacubademo;shutdown=true"
+      username="SA"
+      password=""/>
 
     <!-- Switch off session serialization -->
     <Manager pathname=""/>
