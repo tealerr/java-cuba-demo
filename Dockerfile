@@ -8,15 +8,13 @@ COPY gradlew \
     build.gradle \
     ./
 
-# Copy module build files (if they exist)
-COPY modules/core/build.gradle ./modules/core/
-COPY modules/global/build.gradle ./modules/global/
-COPY modules/web/build.gradle ./modules/web/
+# Gradle Wrapper needs these files before the first Gradle invocation
+COPY gradle/wrapper/ ./gradle/wrapper/
 
 # Run dependency download (this layer will be cached unless dependencies change)
 RUN sed -i 's/\r$//' gradlew \
     && chmod +x gradlew \
-    && ./gradlew --no-daemon dependencies --no-build
+    && ./gradlew --no-daemon dependencies
 
 # Now copy the rest of the source code
 COPY . .
